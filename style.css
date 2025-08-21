@@ -1,0 +1,296 @@
+/* Basic reset */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Merriweather Sans', sans-serif;
+}
+
+:root {
+    --colorDark1: #112D4E;
+    --colorDark2: #3F72AF;
+    --colorLight1: #DBE2EF;
+    --colorLight2: #F9F7F7;
+}
+
+.wrapper {
+    width: 100vw;
+    height: 100vh;
+    color: var(--colorLight2);
+    background-color: var(--colorDark1);
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    padding-top: 20px;
+}
+
+.tabContainer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 550px;
+    margin: 0 auto;
+    margin-top: 4rem;
+    gap: 10px;
+}
+
+.tab {
+    cursor: pointer;
+    font-size: 0.875rem;
+    letter-spacing: 1.75px;
+    padding: 5px 8px;
+}
+
+.tab.current-Tab {
+    background-color: rgba(219, 226, 239, 0.5);
+    border-radius: 4px;
+}
+
+.weatherContainer {
+    margin-block: 4rem;
+}
+
+.btn {
+    all: unset;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    border-radius: 5px;
+    background-color: var(--colorDark2);
+    cursor: pointer;
+    padding: 10px 30px;
+    margin-bottom: 10px;
+}
+
+.subContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.grantLocationContainer {
+    display: none;
+}
+
+.grantLocationContainer p:first-of-type {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.grantLocationContainer p:last-of-type {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.75rem;
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.75px;
+}
+
+.grantLocationContainer.active {
+    display: flex;
+    padding: 10px;
+}
+
+.loadingContainer {
+    display: none;
+}
+
+.loadingContainer p {
+    text-transform: uppercase;
+}
+
+.loadingContainer.active {
+    display: flex;
+}
+
+.userInfoContainer {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.name {
+    display: flex;
+    align-items: center;
+    gap: 0 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.userInfoContainer p {
+    font-size: 1rem;
+    font-weight: 200;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.userInfoContainer img {
+    width: 90px;
+    height: 90px;
+}
+
+.name p {
+    font-size: 2rem;
+}
+
+.name img {
+    width: 30px;
+    height: 22px;
+}
+
+.userInfoContainer p[data-temp] {
+    font-size: 2.75rem;
+    font-weight: 700;
+}
+
+.parameterContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.parameter {
+    width: 150px;
+    background-color: rgba(219, 226, 239, 0.5);
+    border-radius: 5px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px 0;
+}
+
+.parameter img {
+    width: 50px;
+    height: 50px;
+}
+
+.parameter p:first-of-type {
+    font-size: 1rem;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.parameter p:last-of-type {
+    font-size: 1rem;
+    font-weight: 200;
+    text-align: center;
+}
+
+.userInfoContainer.active {
+    display: flex;
+}
+
+.formContainer {
+    display: none;
+    width: 90%;
+    max-width: 550px;
+    margin: 0 auto 3rem auto;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.formContainer.active {
+    display: flex;
+}
+
+.formContainer input {
+    all: unset;
+    width: calc(100% - 80px);
+    height: 40px;
+    padding: 0 20px;
+    background-color: rgba(219, 226, 239, 0.5);
+    border-radius: 10px;
+}
+
+.formContainer input::placeholder {
+    color: rgba(244, 244, 246, 0.5);
+}
+
+.formContainer input:focus {
+    outline: 3px solid rgba(255, 255, 255, 0.7);
+}
+
+.formContainer .btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 1px;
+}
+
+/* ------------------- Responsive Design ------------------- */
+
+@media (max-width: 768px) {
+    .tabContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .parameterContainer {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .parameter {
+        width: 45%;
+    }
+
+    .name p {
+        font-size: 1.5rem;
+    }
+
+    .userInfoContainer p[data-temp] {
+        font-size: 2.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .parameter {
+        width: 100%;
+    }
+
+    .tab {
+        font-size: 0.75rem;
+    }
+
+    .formContainer {
+        flex-direction: row; /* Keep elements in same line */
+        flex-wrap: nowrap;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .formContainer input {
+        width: 100%;
+        font-size: 0.85rem;
+        padding: 0 15px;
+    }
+
+    .formContainer .btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    .name {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .name img {
+        width: 25px;
+        height: 18px;
+    }
+
+    .userInfoContainer p[data-temp] {
+        font-size: 2rem;
+    }
+}

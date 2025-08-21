@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <!-- First Circle (Inner Circle) rotating clockwise -->
+  <circle cx="50" cy="50" r="20" stroke="#90EE90" stroke-width="5" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" from="0,125" to="125,0" dur="1.5s" begin="0s" repeatCount="indefinite" />
+  </circle>
+  
+  <!-- Second Circle rotating counterclockwise -->
+  <circle cx="50" cy="50" r="30" stroke="#90EE90" stroke-width="5" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" from="0,188" to="188,0" dur="1.5s" begin="1.5s" repeatCount="indefinite" />
+  </circle>
+  
+  <!-- Third Circle (Outer Circle) rotating clockwise -->
+  <circle cx="50" cy="50" r="40" stroke="#90EE90" stroke-width="5" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" from="0,251" to="251,0" dur="1.5s" begin="3s" repeatCount="indefinite" />
+  </circle>
+</svg>
+
